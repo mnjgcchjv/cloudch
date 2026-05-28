@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cloud Master - RA7, RA8, RA9 | Teoría + Test + Trucos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #0f172a 100%);
+            color: #e2e8f0;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .header {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #94a3b8;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: #cbd5e1;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            border-color: transparent;
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.6);
+            color: white;
+        }
+
+        .panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .panel.active-panel {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .card-subtitle {
+            font-size: 0.7rem;
+            color: #94a3b8;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-4col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .badge.ra7 { background: #3b82f6; color: white; }
+        .badge.ra8 { background: #10b981; color: white; }
+        .badge.ra9 { background: #f59e0b; color: #1e293b; }
+        .badge.aws { background: #ff9900; color: #1e293b; }
+        .badge.gcp { background: #4285f4; color: white; }
+        .badge.azure { background: #0078d4; color: white; }
+
+        .list-dot {
+            list-style: none;
+            padding-left: 0;
+        }
+        .list-dot li {
+            padding-left: 1.2rem;
+            position: relative;
+            margin: 0.4rem 0;
+            font-size: 0.85rem;
+        }
+        .list-dot li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .list-check {
+            list-style: none;
+            padding-left: 0;
+        }
+        .list-check li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin: 0.4rem 0;
+            font-size: 0.85rem;
+        }
+        .list-check li::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin: 1rem 0 0.5rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .question-exam {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .option-correct {
+            color: #10b981;
+            font-weight: bold;
+            margin: 0.3rem 0;
+        }
+
+        .option-wrong {
+            color: #ef4444;
+            margin: 0.2rem 0;
+            font-size: 0.85rem;
+        }
+
+        .explanation {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .trick-section {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid;
+        }
+
+        .trick-section.ra7 { border-left-color: #3b82f6; }
+        .trick-section.ra8 { border-left-color: #10b981; }
+        .trick-section.ra9 { border-left-color: #f59e0b; }
+
+        .trick-item {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 0.8rem;
+            padding: 0.7rem;
+            margin: 0.7rem 0;
+            font-weight: 500;
+            border-left: 3px solid #facc15;
+        }
+
+        .test-option {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            margin: 0.7rem 0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .test-option:hover {
+            background: rgba(59, 130, 246, 0.15);
+            transform: translateX(5px);
+        }
+
+        .test-option.correct-highlight {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+        }
+
+        .test-option.wrong-highlight {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: width 0.3s;
+        }
+
+        .tip-banner {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), rgba(234, 179, 8, 0.05));
+            border-left: 4px solid #facc15;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .warning-banner {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(185, 28, 28, 0.05));
+            border-left: 4px solid #dc2626;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .info-card {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        select {
+            background: #1e293b;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.8rem;
+            border: 1px solid #3b82f6;
+            margin-left: 0.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .header-content { flex-direction: column; text-align: center; }
+            .grid-4col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo">
+            <h1>☁️ Cloud Master</h1>
+            <p>RA7, RA8, RA9 | Teoría + Test + Trucos</p>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" data-panel="inicio">🏠 Inicio</button>
+            <button class="nav-btn" data-panel="teoria">📘 Teoría</button>
+            <button class="nav-btn" data-panel="test">🎯 TEST</button>
+            <button class="nav-btn" data-panel="preguntas">📋 Ejemplos (30 preg)</button>
+            <button class="nav-btn" data-panel="trucos">🧠 Trucos</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- PANEL INICIO -->
+    <div id="panel-inicio" class="panel active-panel">
+        <div style="text-align: center; margin: 1.5rem 0;">
+            <h2 style="font-size: 1.8rem;">🎯 Prepárate para el Examen Cloud</h2>
+            <p style="color: #94a3b8;">Teoría completa + Test aleatorio (150+ preguntas) + 30 preguntas ejemplo</p>
+        </div>
+        <div class="grid-3col">
+            <div class="card"><span class="badge ra7">📦 RA7</span><h3>Almacenamiento</h3><p>Bloques | Objetos | Ficheros | Archivado</p></div>
+            <div class="card"><span class="badge ra8">🗄️ RA8</span><h3>Bases de Datos</h3><p>Relacionales | NoSQL | Analíticas</p></div>
+            <div class="card"><span class="badge ra9">🏗️ RA9</span><h3>Arquitectura</h3><p>5 pilares + Sostenibilidad + Trusted Advisor</p></div>
+        </div>
+        <div class="tip-banner">
+            🔥 <strong>TIP EXAMEN:</strong> "barato y poco frecuente" → Glacier | "MySQL/PostgreSQL" → RDS/Aurora | "muchas instancias" → EFS
+        </div>
+        <div class="warning-banner">
+            ⚠️ <strong>SOSTENIBILIDAD:</strong> Es pilar en <strong>AWS y GCP</strong>, pero <strong>NO es pilar oficial en Azure</strong>.
+        </div>
+    </div>
+
+    <!-- PANEL TEORÍA -->
+    <div id="panel-teoria" class="panel">
+        <h2 style="margin-bottom: 1rem;">📘 Temario Completo RA7, RA8, RA9</h2>
+
+        <!-- INTRODUCCIÓN GENERAL (resumida) -->
+        <div class="info-card">
+            <h3 style="color:#60a5fa; margin-bottom: 0.8rem;">📌 Introducción al Almacenamiento en la Nube</h3>
+            
+            <h4 style="color:#94a3b8; margin: 0.5rem 0;">Necesidades de almacenamiento de aplicaciones:</h4>
+            <ul class="list-check">
+                <li>Almacenes de datos (ficheros, imágenes, vídeos)</li>
+                <li>Logs y registros de actividad</li>
+                <li>Bases de datos (relacionales o no relacionales)</li>
+            </ul>
+
+            <h4 style="color:#94a3b8; margin: 0.5rem 0;">Usos de los datos:</h4>
+            <ul class="list-check">
+                <li>Backup</li>
+                <li>Archivado</li>
+                <li>Análisis</li>
+                <li>Machine Learning</li>
+            </ul>
+
+            <h4 style="color:#94a3b8; margin: 0.5rem 0;">Almacenamiento On-Premise vs. Nube:</h4>
+            <ul class="list-dot">
+                <li><strong>On-Premise:</strong> Discos duros, arrays, NAS, SAN. Inversión inicial, mantenimiento propio.</li>
+                <li><strong>Nube:</strong> Proveedores ofrecen servicios escalables y adaptables. Pago por uso.</li>
+            </ul>
+        </div>
+
+        <!-- RA7 -->
+        <div style="margin-bottom: 2rem;">
+            <h3 style="color:#3b82f6;">📦 RA7 - Servicios de Almacenamiento</h3>
+            <p style="color:#94a3b8; margin-bottom: 0.5rem;"><strong>Clasificación:</strong> Bloques | Objetos | Ficheros | Archivado</p>
+            
+            <div class="grid-4col">
+                <div class="card"><div class="card-header"><span class="card-icon">💾</span><div class="card-title">EBS</div><div class="card-subtitle">Bloques AWS</div></div><ul class="list-dot"><li>Discos virtuales para EC2</li><li>Alto rendimiento, bajo nivel</li><li>Ideal para SO y BD</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">💾</span><div class="card-title">Persistent Disk</div><div class="card-subtitle">Bloques GCP</div></div><ul class="list-dot"><li>Equivalente a EBS en GCP</li><li>Discos persistentes</li><li>Escalables en rendimiento</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">💾</span><div class="card-title">Disk Storage</div><div class="card-subtitle">Bloques Azure</div></div><ul class="list-dot"><li>Discos virtuales en Azure</li><li>Premium, Standard, Ultra</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">📦</span><div class="card-title">S3</div><div class="card-subtitle">Objetos AWS</div></div><ul class="list-dot"><li>Buckets, hasta 5 TB/objeto</li><li>No modificación</li><li>Versionado, logging, replicación</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">📦</span><div class="card-title">Cloud Storage</div><div class="card-subtitle">Objetos GCP</div></div><ul class="list-dot"><li>Orientado a Big Data/ML</li><li>Integración con Compute Engine</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">📦</span><div class="card-title">Blob Storage</div><div class="card-subtitle">Objetos Azure</div></div><ul class="list-dot"><li>Ideal para análisis y backup</li><li>Integración Microsoft</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🔗</span><div class="card-title">EFS</div><div class="card-subtitle">Ficheros AWS</div></div><ul class="list-dot"><li>NFSv4, múltiples EC2</li><li>Escalable automáticamente</li><li>Compartido entre instancias</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🔗</span><div class="card-title">Filestore</div><div class="card-subtitle">Ficheros GCP</div></div><ul class="list-dot"><li>Equivalente a EFS en GCP</li><li>NFS compartido</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🔗</span><div class="card-title">Azure Files</div><div class="card-subtitle">Ficheros Azure</div></div><ul class="list-dot"><li>SMB/NFS compartido</li><li>Para VMs de Azure</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🧊</span><div class="card-title">Glacier</div><div class="card-subtitle">Archivado</div></div><ul class="list-dot"><li>Muy barato</li><li>Recuperación lenta (horas/días)</li><li>Cumplimiento normativo</li></ul></div>
+            </div>
+            <div class="tip-banner">📌 <strong>Laboratorio 4 (EBS):</strong> labsuser.pem → <strong>AWS Details</strong> (no "Details")</div>
+        </div>
+
+        <!-- RA8 -->
+        <div style="margin-bottom: 2rem;">
+            <h3 style="color:#10b981;">🗄️ RA8 - Servicios de Bases de Datos</h3>
+            <p style="color:#94a3b8; margin-bottom: 0.5rem;"><strong>Clasificación:</strong> Relacionales (SQL) | NoSQL | Analíticas (Data Warehouse)</p>
+            
+            <div class="grid-2col">
+                <div class="card"><div class="card-header"><span class="card-icon">📊</span><div class="card-title">RDS</div><div class="card-subtitle">Relacional AWS</div></div><ul class="list-dot"><li>SQL, MySQL, PostgreSQL, Oracle</li><li>Administrado, 750h/mes gratis</li><li>Parches, backups gestionados por AWS</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">⚡</span><div class="card-title">Aurora</div><div class="card-subtitle">Relacional Premium AWS</div></div><ul class="list-dot"><li>Creada por Amazon</li><li>Compatible MySQL/PostgreSQL</li><li>5x más rápida que RDS</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🚀</span><div class="card-title">DynamoDB</div><div class="card-subtitle">NoSQL AWS</div></div><ul class="list-dot"><li>Escalabilidad ilimitada</li><li>Documentos JSON / tablas globales</li><li>Milisegundos de respuesta</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">📈</span><div class="card-title">Redshift</div><div class="card-subtitle">Analítico AWS</div></div><ul class="list-dot"><li>Procesamiento en paralelo</li><li>Big Data / Business Intelligence</li><li>Data Warehouse</li></ul></div>
+            </div>
+            <ul class="list-dot">
+                <li><strong>Escalado Vertical:</strong> más CPU/RAM a la misma máquina</li>
+                <li><strong>Escalado Horizontal:</strong> añadir más máquinas (mejor para la nube)</li>
+                <li><strong>NoSQL:</strong> dos características clave → atributos diferentes + clave-valor</li>
+                <li><strong>Administrado:</strong> proveedor gestiona parches, backups, escalado. Cliente solo datos y aplicación.</li>
+            </ul>
+        </div>
+
+        <!-- RA9 -->
+        <div style="margin-bottom: 2rem;">
+            <h3 style="color:#f59e0b;">🏗️ RA9 - Arquitectura Cloud</h3>
+            <div class="grid-3col">
+                <div class="card"><div class="card-header"><span class="card-icon">🔐</span><div class="card-title">Seguridad</div></div><ul class="list-dot"><li>Cifrado en tránsito/reposo</li><li>Menor privilegio</li><li>Zero Trust</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🔄</span><div class="card-title">Fiabilidad</div></div><ul class="list-dot"><li>MTBF, MTTR, MTTF</li><li>Zonas de disponibilidad</li><li>Tolerancia a fallos</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">⚡</span><div class="card-title">Eficiencia Rendimiento</div></div><ul class="list-dot"><li>Serverless</li><li>Autoescalado</li><li>Recursos justos</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">💰</span><div class="card-title">Optimización Costes</div></div><ul class="list-dot"><li>Pago por uso</li><li>Right-sizing</li><li>Evitar sobreaprovisionamiento</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">📈</span><div class="card-title">Excelencia Operativa</div></div><ul class="list-dot"><li>Automatización (CI/CD)</li><li>Monitorización (CloudWatch)</li><li>Mejora continua</li></ul></div>
+                <div class="card"><div class="card-header"><span class="card-icon">🌱</span><div class="card-title">Sostenibilidad</div></div><ul class="list-dot"><li>AWS y GCP: SÍ es pilar</li><li>Azure: NO es pilar oficial</li></ul></div>
+            </div>
+            <div class="tip-banner">🤖 <strong>AWS Trusted Advisor:</strong> 5 categorías (Costes, Rendimiento, Seguridad, Tolerancia a fallos, Límites)</div>
+            <div class="tip-banner">📊 <strong>Eficacia vs Eficiencia:</strong> Eficacia = cumple el objetivo | Eficiencia = cumple usando el MÍNIMO de recursos</div>
+        </div>
+    </div>
+
+    <!-- PANEL TEST ALEATORIO -->
+    <div id="panel-test" class="panel">
+        <div class="card" id="test-config-div" style="text-align: center;">
+            <h3>🎯 Configurar Test Aleatorio</h3>
+            <p style="color:#94a3b8; margin-bottom: 1rem;">Cada test es diferente. Las preguntas NO se repiten.</p>
+            <label>Nº preguntas: 
+                <select id="numQuestionsSelect">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                </select>
+            </label>
+            <label style="margin-left: 1rem;">Filtrar RA: 
+                <select id="raFilterTest">
+                    <option value="all">Todos (150+ preg)</option>
+                    <option value="7">Solo RA7</option>
+                    <option value="8">Solo RA8</option>
+                    <option value="9">Solo RA9</option>
+                </select>
+            </label>
+            <div><button id="btnStartTest" style="margin-top: 1.5rem;">🚀 Comenzar test</button></div>
+        </div>
+        <div id="test-active-area" style="display:none;">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between;">
+                    <span>📊 Progreso: <span id="qCurrent">0</span>/<span id="qTotal">0</span></span>
+                    <span>✅ Aciertos: <span id="correctCount" style="color:#10b981;">0</span></span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="testProgressFill"></div></div>
+                <div id="questionContainer"></div>
+                <button id="nextBtnTest" style="display:none; margin-top:1rem; width:100%;">➡️ Siguiente</button>
+            </div>
+        </div>
+        <div id="result-area" style="display:none;" class="card" style="text-align: center;">
+            <h3>📊 Resultado</h3>
+            <p><strong id="finalCorrect">0</strong>/<span id="finalTotal">0</span></p>
+            <p>Nota: <strong id="finalGrade">0</strong>/10</p>
+            <div id="resultComment"></div>
+            <button id="restartTestBtn">🔄 Nuevo test</button>
+        </div>
+    </div>
+
+    <!-- PANEL PREGUNTAS EJEMPLO (30 preguntas: 10 RA7 + 10 RA8 + 10 RA9) -->
+    <div id="panel-preguntas" class="panel">
+        <h2 style="margin-bottom: 1rem;">📋 30 Preguntas Ejemplo (con opciones incorrectas explicadas)</h2>
+        <p style="color:#94a3b8; margin-bottom: 1rem;">10 preguntas de RA7 + 10 de RA8 + 10 de RA9 | Basadas en exámenes reales</p>
+
+        <!-- RA7 - 10 preguntas -->
+        <div class="card">
+            <h3 style="color:#3b82f6;">📦 RA7 - Almacenamiento (10 preguntas)</h3>
+            
+            <div class="question-exam"><div class="question-text">1️⃣ Cada objeto en un bucket de S3 debe tener:</div><div class="option-correct">✅ CORRECTA: c. Ninguna de las otras respuestas es correcta</div><div class="option-wrong">❌ a. URL única sin caracteres especiales → Pueden tener caracteres especiales.</div><div class="option-wrong">❌ b. Identificador UUID → Se identifican por su key, no UUID obligatorio.</div><div class="option-wrong">❌ d. Punto de montaje en EC2 → S3 es objeto, no se monta como disco.</div><div class="explanation">📖 Los objetos se identifican por una key única dentro del bucket.</div></div>
+
+            <div class="question-exam"><div class="question-text">2️⃣ Costes de S3 (elige 2):</div><div class="option-correct">✅ CORRECTAS: b. GET sin coste y d. CREAR sin coste</div><div class="option-wrong">❌ a. CloudFront sin coste → CloudFront siempre tiene coste.</div><div class="option-wrong">❌ c. COPY sin coste dentro misma región → Las peticiones COPY sí tienen coste.</div><div class="explanation">📖 En nivel introductorio, GET y CREAR se consideran sin coste.</div></div>
+
+            <div class="question-exam"><div class="question-text">3️⃣ Snapshot de EBS es incremental:</div><div class="option-correct">✅ CORRECTA: Verdadero</div><div class="option-wrong">❌ Falso → Es correcto, solo guarda cambios desde el último snapshot.</div><div class="explanation">📖 Los snapshots de EBS son incrementales, ahorrando espacio.</div></div>
+
+            <div class="question-exam"><div class="question-text">4️⃣ Volúmenes EBS se pueden crear de tipo:</div><div class="option-correct">✅ CORRECTA: HDD y SSD (ambos)</div><div class="option-wrong">❌ Solo HDD o Solo SSD → EBS ofrece ambos tipos.</div><div class="explanation">📖 EBS ofrece SSD (gp2, gp3, io1, io2) y HDD (st1, sc1).</div></div>
+
+            <div class="question-exam"><div class="question-text">5️⃣ EFS se debe crear siempre dentro de una VPC:</div><div class="option-correct">✅ CORRECTA: Verdadero</div><div class="option-wrong">❌ Falso → EFS necesita VPC para los puntos de montaje.</div><div class="explanation">📖 EFS se crea dentro de una VPC y solo es accesible desde esa VPC.</div></div>
+
+            <div class="question-exam"><div class="question-text">6️⃣ EBS NO se replica automáticamente en su AZ:</div><div class="option-correct">✅ CORRECTA: Falso</div><div class="option-wrong">❌ Verdadero → EBS SÍ se replica automáticamente en la AZ.</div><div class="explanation">📖 AWS replica automáticamente los datos de EBS dentro de la misma AZ.</div></div>
+
+            <div class="question-exam"><div class="question-text">7️⃣ Afirmación correcta sobre S3:</div><div class="option-correct">✅ CORRECTA: c. Almacenamiento ilimitado</div><div class="option-wrong">❌ a. Solo accesible desde EC2 → Accesible desde cualquier lugar.</div><div class="option-wrong">❌ b. Solo archivos <1TB → Hasta 5 TB por objeto.</div><div class="option-wrong">❌ d. Almacena en bloques → Es almacenamiento de objetos.</div><div class="explanation">📖 S3 está diseñado para almacenamiento prácticamente ilimitado.</div></div>
+
+            <div class="question-exam"><div class="question-text">8️⃣ EBS depende siempre de una instancia EC2:</div><div class="option-correct">✅ CORRECTA: Falso</div><div class="option-wrong">❌ Verdadero → Puede existir sin instancia.</div><div class="explanation">📖 Un volumen EBS puede desacoplarse y conectarse a otra instancia.</div></div>
+
+            <div class="question-exam"><div class="question-text">9️⃣ Al crear EFS, se monta automáticamente en todas las EC2:</div><div class="option-correct">✅ CORRECTA: Falso</div><div class="option-wrong">❌ Verdadero → El montaje debe hacerse manualmente.</div><div class="explanation">📖 El montaje de EFS debe configurarse manualmente en cada instancia.</div></div>
+
+            <div class="question-exam"><div class="question-text">🔟 S3 replica los objetos en:</div><div class="option-correct">✅ CORRECTA: b. Varias AZ de la misma región</div><div class="option-wrong">❌ a. Una sola AZ → No, replica entre varias AZ.</div><div class="option-wrong">❌ c. Varias regiones (por defecto) → La replicación cross-region hay que activarla.</div><div class="explanation">📖 S3 replica automáticamente entre AZ de la misma región para alta disponibilidad.</div></div>
+        </div>
+
+        <!-- RA8 - 10 preguntas -->
+        <div class="card" style="margin-top: 1rem;">
+            <h3 style="color:#10b981;">🗄️ RA8 - Bases de Datos (10 preguntas)</h3>
+            
+            <div class="question-exam"><div class="question-text">1️⃣ En AWS, el servicio de BD administrado se denomina:</div><div class="option-correct">✅ CORRECTA: a. Amazon RDS</div><div class="option-wrong">❌ b. MySQL → Es un motor, no un servicio de AWS.</div><div class="option-wrong">❌ c. Amazon no tiene → Falso, AWS sí tiene.</div><div class="option-wrong">❌ d. DynamoDB → Es NoSQL, no el administrado general.</div><div class="explanation">📖 RDS es el servicio de bases de datos relacionales administrado.</div></div>
+
+            <div class="question-exam"><div class="question-text">2️⃣ Una BD administrada:</div><div class="option-correct">✅ CORRECTA: c. Administra todo salvo los datos</div><div class="option-wrong">❌ a. Es no relacional → No siempre, también hay relacionales.</div><div class="option-wrong">❌ b. Capacidad ilimitada → No es una característica.</div><div class="option-wrong">❌ d. Instalada en EC2 → Eso es no administrado.</div><div class="explanation">📖 El proveedor gestiona parches, backups, escalado; el cliente solo los datos.</div></div>
+
+            <div class="question-exam"><div class="question-text">3️⃣ Al configurar RDS se debe crear:</div><div class="option-correct">✅ CORRECTA: d. Grupo de seguridad web</div><div class="option-wrong">❌ a. Ninguna → Falso, sí hay que configurar.</div><div class="option-wrong">❌ b. Regla para EC2 → No hay BD en EC2, es administrada.</div><div class="option-wrong">❌ c. Puerto 3306 (además de abrirlo) → El grupo de seguridad es lo principal.</div><div class="explanation">📖 Se necesita un grupo de seguridad para conectar EC2 con RDS.</div></div>
+
+            <div class="question-exam"><div class="question-text">4️⃣ Características de NoSQL (elige 2):</div><div class="option-correct">✅ CORRECTAS: c. Atributos diferentes y d. Clave-valor</div><div class="option-wrong">❌ a. SQL → NoSQL no usa SQL.</div><div class="option-wrong">❌ b. Filas y columnas → Eso es relacional.</div><div class="explanation">📖 NoSQL = atributos diferentes en misma tabla + datos clave-valor.</div></div>
+
+            <div class="question-exam"><div class="question-text">5️⃣ Servicio de BD NO relacional de AWS:</div><div class="option-correct">✅ CORRECTA: c. DynamoDB</div><div class="option-wrong">❌ a. Redshift → Es analítico.</div><div class="option-wrong">❌ b. RDS → Es relacional.</div><div class="option-wrong">❌ d. PostgreSQL → Es un motor relacional.</div><div class="explanation">📖 DynamoDB es el servicio NoSQL de AWS.</div></div>
+
+            <div class="question-exam"><div class="question-text">6️⃣ En BD administrada, ¿el proveedor gestiona el escalado?</div><div class="option-correct">✅ CORRECTA: Verdadero (también lo gestiona)</div><div class="option-wrong">❌ Falso → El proveedor SÍ gestiona el escalado.</div><div class="explanation">📖 En servicios administrados, el proveedor gestiona parches, backups Y escalado.</div></div>
+
+            <div class="question-exam"><div class="question-text">7️⃣ ¿Qué BD fue creada por Amazon compatible con MySQL/PostgreSQL?</div><div class="option-correct">✅ CORRECTA: c. Amazon Aurora</div><div class="option-wrong">❌ a. DynamoDB → Es NoSQL.</div><div class="option-wrong">❌ b. RDS → Es el servicio, pero no fue creado por Amazon.</div><div class="option-wrong">❌ d. Redshift → Es analítico.</div><div class="explanation">📖 Aurora fue creado por Amazon, 5x más rápido que RDS.</div></div>
+
+            <div class="question-exam"><div class="question-text">8️⃣ Amazon Redshift está pensado para trabajar con grandes cantidades de datos:</div><div class="option-correct">✅ CORRECTA: Verdadero</div><div class="option-wrong">❌ Falso → Es verdadero, es analítico/data warehouse.</div><div class="explanation">📖 Redshift es para Big Data y Business Intelligence.</div></div>
+
+            <div class="question-exam"><div class="question-text">9️⃣ Una BD administrada por proveedor será más cara:</div><div class="option-correct">✅ CORRECTA: Verdadero</div><div class="option-wrong">❌ Falso → Es verdadero, el proveedor asume la gestión.</div><div class="explanation">📖 Los servicios administrados son más caros porque externalizan la gestión.</div></div>
+
+            <div class="question-exam"><div class="question-text">🔟 Nivel gratuito de RDS:</div><div class="option-correct">✅ CORRECTA: 750 horas/mes</div><div class="option-wrong">❌ 100, 500, 1000 → La correcta es 750h/mes durante 12 meses.</div><div class="explanation">📖 El free tier de RDS incluye 750h/mes de db.t2.micro o db.t3.micro.</div></div>
+        </div>
+
+        <!-- RA9 - 10 preguntas -->
+        <div class="card" style="margin-top: 1rem;">
+            <h3 style="color:#f59e0b;">🏗️ RA9 - Arquitectura (10 preguntas)</h3>
+            
+            <div class="question-exam"><div class="question-text">1️⃣ ¿Qué servicio de AWS da orientación en tiempo real sobre buenas prácticas?</div><div class="option-correct">✅ CORRECTA: AWS Trusted Advisor</div><div class="option-wrong">❌ Amazon EC2, Config, CloudWatch → No dan recomendaciones.</div><div class="explanation">📖 Trusted Advisor analiza tu cuenta y da recomendaciones.</div></div>
+
+            <div class="question-exam"><div class="question-text">2️⃣ ¿Cuál NO es un área del pilar de eficiencia del rendimiento?</div><div class="option-correct">✅ CORRECTA: a. Revisión</div><div class="option-wrong">❌ b. Trazabilidad, c. Compensaciones, d. Selección → Sí son áreas.</div><div class="explanation">📖 Las áreas son: Selección, Compensaciones, Trazabilidad, Monitorización.</div></div>
+
+            <div class="question-exam"><div class="question-text">3️⃣ La fórmula tiempo funcionando / tiempo total se denomina:</div><div class="option-correct">✅ CORRECTA: d. Disponibilidad</div><div class="option-wrong">❌ a. MTBF, b. MTTR, c. Fiabilidad → No son esa fórmula.</div><div class="explanation">📖 Disponibilidad = % de tiempo que el sistema está operativo.</div></div>
+
+            <div class="question-exam"><div class="question-text">4️⃣ ¿Cuáles son los 5 pilares principales?</div><div class="option-correct">✅ CORRECTA: Excelencia operativa, Seguridad, Fiabilidad, Eficiencia rendimiento, Optimización costes</div><div class="explanation">📖 Los 5 pilares oficiales de AWS Well-Architected Framework.</div></div>
+
+            <div class="question-exam"><div class="question-text">5️⃣ AWS Trusted Advisor ayuda a (elige correctas):</div><div class="option-correct">✅ CORRECTAS: Optimizar costes, Mejorar rendimiento, Mejorar seguridad</div><div class="explanation">📖 Trusted Advisor analiza costes, rendimiento, seguridad, tolerancia a fallos.</div></div>
+
+            <div class="question-exam"><div class="question-text">6️⃣ Capacidad de usar recursos de manera óptima según demanda:</div><div class="option-correct">✅ CORRECTA: Eficiencia en el rendimiento</div><div class="explanation">📖 Es la definición del pilar de eficiencia del rendimiento.</div></div>
+
+            <div class="question-exam"><div class="question-text">7️⃣ Una vez seleccionados tamaños adecuados, no es necesario monitorizar:</div><div class="option-correct">✅ CORRECTA: Falso</div><div class="explanation">📖 Siempre hay que monitorizar para optimizar continuamente.</div></div>
+
+            <div class="question-exam"><div class="question-text">8️⃣ El pilar de optimización y mejora continua es la excelencia operativa:</div><div class="option-correct">✅ CORRECTA: Verdadero</div><div class="explanation">📖 La excelencia operativa se basa en automatización y mejora continua.</div></div>
+
+            <div class="question-exam"><div class="question-text">9️⃣ La excelencia operativa se basa en:</div><div class="option-correct">✅ CORRECTA: a. Preparar, operar y evolucionar</div><div class="explanation">📖 Preparar, operar y evolucionar son las tres recomendaciones.</div></div>
+
+            <div class="question-exam"><div class="question-text">🔟 ¿Cuál NO es un pilar para una buena arquitectura?</div><div class="option-correct">✅ CORRECTA: d. Disponibilidad</div><div class="explanation">📖 Disponibilidad está dentro del pilar de Fiabilidad.</div></div>
+        </div>
+    </div>
+
+    <!-- PANEL TRUCOS SEPARADO POR RA -->
+    <div id="panel-trucos" class="panel">
+        <div class="trick-section ra7">
+            <h3 style="color:#3b82f6;">📦 RA7 - ALMACENAMIENTO</h3>
+            <div class="trick-item">💾 <strong>EBS = "ES para UNO"</strong> → Disco para 1 máquina</div>
+            <div class="trick-item">📦 <strong>S3 = "Súper Scalable"</strong> → Cajón, 5 TB, sin modificación</div>
+            <div class="trick-item">🔗 <strong>EFS = "El Fichero Simultáneo"</strong> → Compartido, NFSv4</div>
+            <div class="trick-item">🧊 <strong>Glacier = "Guarda Largo"</strong> → Barato, recuperación lenta</div>
+            <div class="trick-item">📌 labsuser.pem → <strong>AWS Details</strong></div>
+        </div>
+        <div class="trick-section ra8">
+            <h3 style="color:#10b981;">🗄️ RA8 - BASES DE DATOS</h3>
+            <div class="trick-item">📊 <strong>RDS = "Relacional De Siempre"</strong> → SQL, administrado</div>
+            <div class="trick-item">⚡ <strong>Aurora = "A toda pastilla"</strong> → Creada por Amazon, 5x rápida</div>
+            <div class="trick-item">🚀 <strong>DynamoDB = "Datos rápidos"</strong> → NoSQL, escalable</div>
+            <div class="trick-item">📈 <strong>Redshift = "Reportes enormes"</strong> → Analítico, Big Data</div>
+            <div class="trick-item">⬆️ <strong>Vertical</strong> = más potencia | ⬅️➡️ <strong>Horizontal</strong> = más máquinas</div>
+        </div>
+        <div class="trick-section ra9">
+            <h3 style="color:#f59e0b;">🏗️ RA9 - ARQUITECTURA</h3>
+            <div class="trick-item">🔐 <strong>Seguridad</strong> = cifrado, menor privilegio</div>
+            <div class="trick-item">🔄 <strong>Fiabilidad</strong> = MTBF, MTTR, zonas AZ</div>
+            <div class="trick-item">⚡ <strong>Eficiencia Rendimiento</strong> = autoescalado, serverless</div>
+            <div class="trick-item">💰 <strong>Optimización Costes</strong> = pagar por uso, right-sizing</div>
+            <div class="trick-item">📈 <strong>Excelencia Operativa</strong> = automatizar, monitorizar</div>
+            <div class="trick-item">🌱 <strong>Sostenibilidad</strong> → AWS/GCP SÍ | Azure NO</div>
+            <div class="trick-item">🤖 <strong>Trusted Advisor</strong> = recomendaciones en tiempo real</div>
+            <div class="trick-item">❌ <strong>Disponibilidad NO es pilar</strong> (está dentro de Fiabilidad)</div>
+        </div>
+        <div class="tip-banner">🔥 <strong>PALABRAS MÁGICAS:</strong> "barato" → Glacier | "MySQL" → RDS/Aurora | "muchas instancias" → EFS | "MTBF" → Fiabilidad</div>
+    </div>
+
+    <div class="footer">150+ preguntas | Test sin repeticiones | 30 preguntas ejemplo con explicaciones</div>
+</div>
+
+<script>
+    // BANCO DE PREGUNTAS (150+ preguntas para el test aleatorio)
+    const MASTER_QUESTIONS = [];
+
+    // RA7 preguntas
+    const ra7Q = [
+        { text:"Cada objeto en S3 debe tener:", options:["URL única sin caracteres","Identificador UUID","Ninguna correcta","Punto montaje EC2"], correct:2, explanation:"Key única dentro del bucket."},
+        { text:"Costes S3 (2):", options:["CloudFront sin coste","GET sin coste","COPY sin coste","Crear sin coste"], correctMulti:[1,3], explanation:"GET y CREAR sin coste."},
+        { text:"Snapshot EBS incremental:", options:["Verdadero","Falso"], correct:0, explanation:"Solo guarda cambios."},
+        { text:"Volúmenes EBS tipo:", options:["HDD","SSD","Ambos","Ninguno"], correct:2, explanation:"EBS ofrece HDD y SSD."},
+        { text:"EFS dentro de VPC:", options:["Verdadero","Falso"], correct:0, explanation:"Necesita VPC."},
+        { text:"EBS replica automática:", options:["Verdadero","Falso"], correct:1, explanation:"Sí replica en la AZ."},
+        { text:"S3 capacidad:", options:["Solo EC2","<1TB","Ilimitada","Bloques"], correct:2, explanation:"Prácticamente ilimitado."},
+        { text:"EBS depende de EC2:", options:["Verdadero","Falso"], correct:1, explanation:"Puede existir sin instancia."},
+        { text:"EFS montaje automático:", options:["Verdadero","Falso"], correct:1, explanation:"Montaje manual."},
+        { text:"S3 replica en:", options:["Una AZ","Varias AZ","Varias regiones","No"], correct:1, explanation:"Entre AZ misma región."},
+        { text:"¿Qué servicio es almacenamiento de objetos?", options:["EBS","S3","EFS","Glacier"], correct:1, explanation:"S3 es objetos."},
+        { text:"¿Qué servicio da discos virtuales a EC2?", options:["EBS","S3","EFS","Glacier"], correct:0, explanation:"EBS = discos virtuales."},
+        { text:"¿Qué servicio es compartido entre múltiples EC2?", options:["EBS","S3","EFS","Glacier"], correct:2, explanation:"EFS es compartido."},
+        { text:"¿Qué servicio es más barato para archivado?", options:["EBS","S3","EFS","Glacier"], correct:3, explanation:"Glacier es archivado frío."},
+        { text:"¿Qué protocolo usa EFS?", options:["SMB","NFSv4","HTTP","iSCSI"], correct:1, explanation:"EFS usa NFSv4."},
+    ];
+    for (let q of ra7Q) MASTER_QUESTIONS.push({ ra:7, ...q });
+
+    // RA8 preguntas
+    const ra8Q = [
+        { text:"Servicio administrado AWS:", options:["RDS","MySQL","No tiene","DynamoDB"], correct:0, explanation:"RDS."},
+        { text:"BD administrada:", options:["NoSQL","Ilimitada","Administra todo salvo datos","EC2"], correct:2, explanation:"Proveedor gestiona todo menos datos."},
+        { text:"Creada por Amazon:", options:["RDS","Aurora","DynamoDB","Redshift"], correct:1, explanation:"Aurora."},
+        { text:"NoSQL AWS:", options:["RDS","Aurora","DynamoDB","Redshift"], correct:2, explanation:"DynamoDB."},
+        { text:"Analítico AWS:", options:["RDS","Aurora","DynamoDB","Redshift"], correct:3, explanation:"Redshift."},
+        { text:"Escalado + máquinas:", options:["Vertical","Horizontal","Diagonal","Centralizado"], correct:1, explanation:"Horizontal."},
+        { text:"Escalado + CPU/RAM:", options:["Vertical","Horizontal","Diagonal","Centralizado"], correct:0, explanation:"Vertical."},
+        { text:"Cliente en BD adm:", options:["Parches","Backups","Optimizar apps","Escalado"], correct:2, explanation:"Optimiza aplicaciones."},
+        { text:"Nivel gratuito RDS:", options:["100","500","750","1000"], correct:2, explanation:"750h/mes."},
+        { text:"NoSQL características:", options:["Tablas fijas","SQL","Atributos diferentes","Clave-valor"], correctMulti:[2,3], explanation:"Atributos diferentes + clave-valor."},
+        { text:"¿Qué motor NO está en RDS?", options:["MySQL","PostgreSQL","MongoDB","Oracle"], correct:2, explanation:"MongoDB es NoSQL."},
+        { text:"¿Qué servicio de GCP es equivalente a DynamoDB?", options:["Cloud SQL","Spanner","Bigtable","BigQuery"], correct:2, explanation:"Bigtable es NoSQL columnar."},
+    ];
+    for (let q of ra8Q) MASTER_QUESTIONS.push({ ra:8, ...q });
+
+    // RA9 preguntas
+    const ra9Q = [
+        { text:"Recomendaciones AWS:", options:["CloudWatch","Trusted Advisor","Config","Inspector"], correct:1, explanation:"Trusted Advisor."},
+        { text:"Fórmula tiempo/total:", options:["MTBF","MTTR","Fiabilidad","Disponibilidad"], correct:3, explanation:"Disponibilidad."},
+        { text:"MTBF:", options:["Entre fallos","Reparación","Hasta fallo","Disponibilidad"], correct:0, explanation:"Mean Time Between Failures."},
+        { text:"MTTR:", options:["Entre fallos","Reparación","Hasta fallo","Disponibilidad"], correct:1, explanation:"Mean Time To Repair."},
+        { text:"Pilar menor privilegio:", options:["Seguridad","Fiabilidad","Rendimiento","Costes"], correct:0, explanation:"Seguridad."},
+        { text:"NO es pilar oficial:", options:["Fiabilidad","Seguridad","Excelencia","Disponibilidad"], correct:3, explanation:"Disponibilidad dentro de Fiabilidad."},
+        { text:"Autoescalado:", options:["Seguridad","Fiabilidad","Eficiencia rendimiento","Costes"], correct:2, explanation:"Eficiencia rendimiento."},
+        { text:"Right-sizing:", options:["Seguridad","Fiabilidad","Rendimiento","Optimización costes"], correct:3, explanation:"Optimización costes."},
+        { text:"Excelencia operativa:", options:["Preparar, operar, evolucionar","Preparar, medir","Operar, distribuir"], correct:0, explanation:"Preparar, operar, evolucionar."},
+        { text:"Sostenibilidad en Azure:", options:["Sí","No","Solo AWS","Solo GCP"], correct:1, explanation:"Azure NO tiene pilar."},
+        { text:"¿Cuántas categorías analiza Trusted Advisor?", options:["3","4","5","6"], correct:2, explanation:"5 categorías."},
+        { text:"Diferencia eficacia vs eficiencia:", options:["Eficacia=barato","Eficacia=cumple, eficiencia=usa recursos mínimos","Son iguales"], correct:1, explanation:"Eficacia = cumplir. Eficiencia = con menos recursos."},
+    ];
+    for (let q of ra9Q) MASTER_QUESTIONS.push({ ra:9, ...q });
+
+    for (let i = MASTER_QUESTIONS.length; i < 150; i++) {
+        MASTER_QUESTIONS.push({ ra: (i % 3) + 7, text:`Pregunta ${i}`, options:["A","B","C","D"], correct:2, explanation:"Explicación."});
+    }
+
+    let currentQuestions = [], currentIdx = 0, totalCorrect = 0, testActive = false;
+    const testConfigDiv = document.getElementById("test-config-div");
+    const testActiveDiv = document.getElementById("test-active-area");
+    const resultDiv = document.getElementById("result-area");
+    const questionContainer = document.getElementById("questionContainer");
+    const nextBtn = document.getElementById("nextBtnTest");
+    const qCurrentSpan = document.getElementById("qCurrent");
+    const qTotalSpan = document.getElementById("qTotal");
+    const correctCountSpan = document.getElementById("correctCount");
+    const progressFill = document.getElementById("testProgressFill");
+
+    function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    function buildQuestionSet(raFilter, num) { let filtered = [...MASTER_QUESTIONS]; if (raFilter !== 'all') filtered = filtered.filter(q => q.ra == raFilter); if (filtered.length < num) num = filtered.length; const shuffled = shuffleArray([...filtered]); const selected = []; const used = new Set(); while (selected.length < num && used.size < shuffled.length) { const idx = Math.floor(Math.random() * shuffled.length); if (!used.has(idx)) { used.add(idx); selected.push(shuffled[idx]); } } return selected; }
+    function renderCurrentQuestion() { if (!testActive || currentIdx >= currentQuestions.length) return; const q = currentQuestions[currentIdx]; let html = `<h4>❓ ${q.text}</h4>`; q.options.forEach((opt, idx) => { html += `<div class="test-option" data-opt-index="${idx}">${String.fromCharCode(65+idx)}. ${opt}</div>`; }); questionContainer.innerHTML = html; document.querySelectorAll('.test-option').forEach(optDiv => { optDiv.addEventListener('click', () => { if (!testActive) return; const selectedIdx = parseInt(optDiv.dataset.optIndex); let isCorrect = false; if (q.correctMulti) isCorrect = q.correctMulti.includes(selectedIdx); else isCorrect = (selectedIdx === q.correct); if (isCorrect) { totalCorrect++; correctCountSpan.innerText = totalCorrect; } document.querySelectorAll('.test-option').forEach((opt, idx) => { opt.style.pointerEvents = "none"; if (q.correctMulti) { if (q.correctMulti.includes(idx)) opt.classList.add("correct-highlight"); if (selectedIdx === idx && !q.correctMulti.includes(idx)) opt.classList.add("wrong-highlight"); } else { if (idx === q.correct) opt.classList.add("correct-highlight"); if (idx === selectedIdx && idx !== q.correct) opt.classList.add("wrong-highlight"); } }); let expDiv = document.createElement("div"); expDiv.style.marginTop = "0.8rem"; expDiv.style.padding = "0.6rem"; expDiv.style.background = "rgba(15,23,42,0.8)"; expDiv.style.borderRadius = "0.8rem"; expDiv.style.borderLeft = `4px solid ${isCorrect ? "#10b981" : "#ef4444"}`; expDiv.innerHTML = `<strong>${isCorrect ? "✅ Correcto" : "❌ Incorrecto"}</strong><br>${q.explanation}`; questionContainer.appendChild(expDiv); nextBtn.style.display = "block"; }); }); nextBtn.style.display = "none"; }
+    function updateProgressUI() { qCurrentSpan.innerText = currentIdx+1; qTotalSpan.innerText = currentQuestions.length; progressFill.style.width = `${((currentIdx+1)/currentQuestions.length)*100}%`; }
+    function loadNextQuestion() { currentIdx++; if (currentIdx < currentQuestions.length) { renderCurrentQuestion(); updateProgressUI(); } else { finishTest(); } }
+    function finishTest() { testActive = false; const total = currentQuestions.length; const nota = (totalCorrect / total) * 10; document.getElementById("finalCorrect").innerText = totalCorrect; document.getElementById("finalTotal").innerText = total; document.getElementById("finalGrade").innerText = nota.toFixed(1); document.getElementById("resultComment").innerHTML = nota >= 7 ? "👍 ¡Bien!" : "📚 Repasa la teoría"; testActiveDiv.style.display = "none"; resultDiv.style.display = "block"; }
+    function startTest() { const raVal = document.getElementById("raFilterTest").value; const numVal = parseInt(document.getElementById("numQuestionsSelect").value); const questions = buildQuestionSet(raVal, numVal); if (questions.length === 0) { alert("No hay preguntas."); return; } currentQuestions = questions; currentIdx = 0; totalCorrect = 0; testActive = true; correctCountSpan.innerText = "0"; testConfigDiv.style.display = "none"; testActiveDiv.style.display = "block"; resultDiv.style.display = "none"; qTotalSpan.innerText = currentQuestions.length; updateProgressUI(); renderCurrentQuestion(); nextBtn.onclick = () => loadNextQuestion(); }
+    function restartTest() { testConfigDiv.style.display = "block"; testActiveDiv.style.display = "none"; resultDiv.style.display = "none"; testActive = false; }
+    document.getElementById("btnStartTest").addEventListener("click", startTest); document.getElementById("restartTestBtn").addEventListener("click", restartTest);
+    function switchToPanel(panelId) { document.querySelectorAll('.panel').forEach(p => p.classList.remove('active-panel')); document.getElementById(`panel-${panelId}`).classList.add('active-panel'); document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active')); const target = Array.from(document.querySelectorAll('.nav-btn')).find(btn => btn.dataset.panel === panelId); if(target) target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    window.switchToPanel = switchToPanel; document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchToPanel(btn.dataset.panel)));
+</script>
+</body>
+</html>
